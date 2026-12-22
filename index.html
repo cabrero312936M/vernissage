@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Vernissage</title>
+<link rel="icon" href="icones/icone-192.png">
+<link rel="apple-touch-icon" href="icones/icone-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#2a1d16">
+<script>document.write('<link rel="stylesheet" href="style.css?t=' + Date.now() + '">');</script>
+</head>
+<body>
+<main id="jeu">
+  <section id="zone-plateau">
+    <svg id="plateau" viewBox="0 0 1000 1000" aria-label="Plateau de jeu"></svg>
+  </section>
+
+  <aside id="panneau">
+    <h1>Vernissage</h1>
+    <p class="sous-titre">Le jeu des amateurs d'art</p>
+
+    <div id="jauge" title="Pigments gagnés">
+      <svg viewBox="0 0 512 512" id="jauge-svg"></svg>
+    </div>
+    <ul id="legende"></ul>
+
+    <div id="compteurs">
+      <div><b id="c-tours">1</b><span>tour</span></div>
+      <div><b id="c-bonnes">0</b><span>bonnes</span></div>
+      <div><b id="c-ratees">0</b><span>ratées</span></div>
+    </div>
+    <ul id="joueurs"></ul>
+
+    <p id="message">Lancez le dé pour commencer.</p>
+
+    <button id="btn-de" class="de" aria-label="Lancer le dé"><span class="faces"></span></button>
+
+    <div id="outils">
+      <button id="btn-son" class="rond">🔔</button>
+      <button id="btn-regles">Règles</button>
+      <button id="btn-nouvelle">Nouvelle partie</button>
+    </div>
+    <p id="record"></p>
+  </aside>
+</main>
+
+<div id="alerte" hidden></div>
+<div id="loupe" hidden></div>
+
+<div id="voile" hidden>
+  <div id="carte" class="carte">
+    <div class="carte-bandeau" id="carte-bandeau"></div>
+    <div class="carte-contenu" id="carte-contenu"></div>
+  </div>
+</div>
+
+<script>
+  // ?t=… : toujours la dernière version des fichiers (pas de cache), utile après une modif des questions
+  const THEMES = ["anciens", "xix", "moderne", "sculpture", "vies", "musees"];
+  const FICHIERS = ["oeuvres.js", "questions.js", ...THEMES.map(t => `questions/${t}.js`), "sons.js", "game.js"];
+  FICHIERS.forEach(f => document.write('<script src="' + f + '?t=' + Date.now() + '"><\/script>'));
+  if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+</script>
+</body>
+</html>
