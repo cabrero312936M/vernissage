@@ -121,13 +121,15 @@ h1 {
 /* ---------- plateau SVG ---------- */
 #plateau .case { cursor: default; }
 #plateau .case.cible { cursor: pointer; }
-#plateau .case.cible .forme { animation: cible 1s ease-in-out infinite; }
-@keyframes cible {
-  0%, 100% { stroke: #fff; stroke-width: 3; filter: brightness(1.1); }
-  50% { stroke: var(--jaune); stroke-width: 8; filter: brightness(1.45); }
-}
-#plateau .cible-halo { fill: none; stroke: var(--jaune); stroke-width: 5; opacity: .95; animation: halo 1s ease-in-out infinite; pointer-events: none; }
-@keyframes halo { 50% { opacity: .25; } }
+/* choix d'une case : un voile assombrit les autres, les cases jouables grossissent et battent sans jamais s'effacer */
+#halos .voile { fill: #12040a; opacity: .62; pointer-events: none; animation: voile .25s; }
+@keyframes voile { from { opacity: 0; } }
+#halos .contour-sombre { fill: none; stroke: #14060a; stroke-width: 24; stroke-linejoin: round; }
+#halos .contour-clair { fill: none; stroke: #fff; stroke-width: 14; stroke-linejoin: round; }
+#halos .bat { transform-origin: 0 0; animation: bat .9s ease-in-out infinite; }
+#halos .bat.grand { animation-name: bat-grand; }
+@keyframes bat { 0%, 100% { transform: scale(1.12); } 50% { transform: scale(1.4); } }
+@keyframes bat-grand { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.14); } }
 .pion { transition: transform .2s ease-in-out; pointer-events: none; }
 .pion.saute .corps { animation: saute .2s ease-in-out; }
 .pion.actif .corps { filter: drop-shadow(0 0 10px rgba(233,199,102,.95)); }

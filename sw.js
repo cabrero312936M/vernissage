@@ -1,7 +1,7 @@
 // Mode hors ligne : ne s'active qu'en HTTPS (GitHub Pages) ou sur localhost.
 // Fichiers du jeu : réseau d'abord, cache en secours. Tableaux : cache d'abord (ils ne changent pas).
 // Changer VERSION à chaque mise en ligne ; changer IMAGES seulement si un tableau est remplacé.
-const VERSION = "vernissage-v2";
+const VERSION = "vernissage-v3";
 const IMAGES = "vernissage-images-v1";
 self.window = self;
 importScripts("oeuvres.js");
