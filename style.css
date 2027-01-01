@@ -44,7 +44,7 @@ h1 {
   font-family: var(--titre); font-weight: 600; font-style: italic; letter-spacing: .02em;
   margin: 0; font-size: 40px; line-height: 1; color: var(--jaune-clair);
 }
-.sous-titre { margin: -2px 0 0; font-size: 13px; opacity: .7; letter-spacing: .04em; }
+.sous-titre { margin: -2px 0 0; text-align: center; font-size: 13px; opacity: .7; letter-spacing: .04em; }
 
 @media (orientation: portrait) {
   body { overflow-y: auto; }
