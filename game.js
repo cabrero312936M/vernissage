@@ -7,7 +7,8 @@
 const CATS = (window.CATEGORIES || []).slice(0, 6);
 const QUESTIONS = window.QUESTIONS || [];
 // affiché sous le titre : permet de voir si l'iPad a bien la dernière version
-document.getElementById("nb-questions").textContent = `${QUESTIONS.length.toLocaleString("fr-FR")} questions`;
+// (ligne créée ici et non dans index.html : le navigateur peut garder une ancienne page une dizaine de minutes)
+document.querySelector(".sous-titre").innerHTML = `Le jeu des amateurs d’art<br><b id="nb-questions">${QUESTIONS.length.toLocaleString("fr-FR")} questions</b>`;
 const Sons = window.Sons || new Proxy({}, { get: () => () => false });  // sons.js absent : silence
 const OEUVRES = window.OEUVRES || {};
 const TEINTES = {
