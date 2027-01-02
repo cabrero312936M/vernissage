@@ -36,11 +36,11 @@ function geste() {
   if (ctx) {
     const marche = ctx.state === "running";
     if (marche) arret = 0; else if (!arret) arret = t;
-    const fige = marche && repere && t - repere.t > 500 && ctx.currentTime === repere.c;
+    const fige = marche && repere && t - repere.t > (repere.c ? 500 : 3000) && ctx.currentTime === repere.c;
     if (fige || (arret && t - arret > 1000)) ferme();
   }
   const c = audio();
-  if (c && c.state === "running" && (!repere || t - repere.t > 500)) repere = { t, c: c.currentTime };
+  if (c && c.state === "running" && (!repere || t - repere.t > 500)) repere = { t: performance.now(), c: c.currentTime };   // l'horloge peut rester à 0 une bonne seconde au démarrage
 }
 ["pointerdown", "touchstart", "pointerup", "touchend", "click", "keydown"].forEach(ev =>
   window.addEventListener(ev, geste, { capture: true, passive: true }));
