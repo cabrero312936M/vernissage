@@ -7,7 +7,7 @@
 
 const CLE = "vernissage.son";
 let actif = localStorage.getItem(CLE) !== "off";
-let ctx = null, sortie = null;
+let ctx = null, sortie = null, bruitBuf = null;
 
 function audio() {
   if (!ctx) {
@@ -18,12 +18,34 @@ function audio() {
     sortie.gain.value = 0.55;
     sortie.connect(ctx.destination);
   }
-  if (ctx.state === "suspended") ctx.resume();
+  if (ctx.state !== "running") relance();   // « suspended », ou « interrupted » sur iPad
   return ctx;
 }
-// premier geste : on débloque l'audio (obligatoire sur iOS)
-["pointerdown", "touchstart", "keydown"].forEach(ev =>
-  window.addEventListener(ev, () => { if (actif) audio(); }, { once: true, capture: true, passive: true }));
+function relance() { try { const p = ctx.resume(); if (p) p.catch(() => {}); } catch (e) {} }
+// Quand on quitte le jeu, l'iPad coupe le contexte audio et ne le rend pas toujours : il reste « interrupted »,
+// ou se dit « running » avec une horloge figée. On le ferme donc en partant ; le premier toucher au retour en crée un neuf.
+let arret = 0, repere = null;
+function ferme() {
+  const c = ctx; ctx = sortie = bruitBuf = repere = null; arret = 0;
+  if (c) try { const p = c.close(); if (p) p.catch(() => {}); } catch (e) {}
+}
+// à chaque geste (iOS n'autorise le son qu'à ce moment-là) : on réveille le contexte, ou on le remplace s'il est mort
+function geste() {
+  if (!actif) return;
+  const t = performance.now();
+  if (ctx) {
+    const marche = ctx.state === "running";
+    if (marche) arret = 0; else if (!arret) arret = t;
+    const fige = marche && repere && t - repere.t > 500 && ctx.currentTime === repere.c;
+    if (fige || (arret && t - arret > 1000)) ferme();
+  }
+  const c = audio();
+  if (c && c.state === "running" && (!repere || t - repere.t > 500)) repere = { t, c: c.currentTime };
+}
+["pointerdown", "touchstart", "pointerup", "touchend", "click", "keydown"].forEach(ev =>
+  window.addEventListener(ev, geste, { capture: true, passive: true }));
+document.addEventListener("visibilitychange", () => { if (document.hidden) ferme(); });
+window.addEventListener("pagehide", ferme);
 
 /* --- briques de base --- */
 // note : fréquence f (Hz), départ t (s après maintenant), durée d, forme, volume, glissando vers f2
@@ -46,7 +68,6 @@ function note(f, t = 0, d = 0.2, forme = "sine", vol = 0.3, f2 = null, filtre = 
   dernier.connect(g); g.connect(sortie);
   o.start(t0); o.stop(t0 + d + 0.05);
 }
-let bruitBuf = null;
 function bruit(t = 0, d = 0.1, vol = 0.3, type = "bandpass", f1 = 1000, f2 = null, q = 1) {
   const c = audio(); if (!c) return;
   if (!bruitBuf) {
